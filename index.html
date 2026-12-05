@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>Midnight — Feelings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+    linear-gradient(
+        to bottom,
+        rgba(0,0,0,.25),
+        rgba(0,0,0,.7) 55%,
+        #080808 100%
+    ),
+    url("https://files.catbox.moe/5ljlp3.jpg")
+    center/cover no-repeat;
+
+    filter: grayscale(100%);
+    transform: scale(1.03);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.25);
+    z-index: -1;
+}
+
+/* CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 28px 24px 35px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 17px;
+    letter-spacing: 5px;
+    font-weight: 500;
+}
+
+.logo span {
+    font-weight: 300;
+}
+
+.status {
+    color: #aaa;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* MAIN */
+
+.main {
+    width: 100%;
+    margin: auto 0;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.subtitle {
+    font-size: 10px;
+    color: #aaa;
+    letter-spacing: 4px;
+    margin-bottom: 28px;
+}
+
+/* PHOTO */
+
+.photo {
+    width: 100%;
+    max-width: 340px;
+    height: 350px;
+    margin: auto;
+    overflow: hidden;
+
+    border: 1px solid #ffffff35;
+    border-radius: 5px;
+
+    box-shadow: 0 20px 70px #0009;
+
+    animation: appear 1.2s ease;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+/* QUOTE */
+
+.quote {
+    margin: 35px auto 0;
+    max-width: 390px;
+    animation: appear 1.5s ease;
+}
+
+.quote h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(23px, 6vw, 30px);
+    line-height: 1.65;
+    color: #eee;
+}
+
+.quote p {
+    margin-top: 18px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #888;
+}
+
+/* MUSIC PLAYER */
+
+.music {
+    width: 100%;
+    max-width: 380px;
+
+    background: rgba(255,255,255,.055);
+    border: 1px solid #ffffff20;
+    border-radius: 8px;
+
+    padding: 19px;
+    backdrop-filter: blur(15px);
+}
+
+.music-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.album {
+    width: 49px;
+    height: 49px;
+    border-radius: 4px;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.song-info {
+    flex: 1;
+    text-align: left;
+    min-width: 0;
+}
+
+.song-info h3 {
+    font-size: 12px;
+    font-weight: 500;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.song-info p {
+    color: #888;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.play {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #ffffff70;
+    border-radius: 50%;
+
+    background: transparent;
+    color: white;
+    font-size: 15px;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.play:hover {
+    background: white;
+    color: black;
+}
+
+/* PROGRESS */
+
+.progress-area {
+    margin-top: 19px;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 3px;
+
+    appearance: none;
+    background: #555;
+    outline: none;
+
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+    background: white;
+}
+
+.time {
+    display: flex;
+    justify-content: space-between;
+
+    color: #888;
+    font-size: 9px;
+    margin-top: 9px;
+}
+
+/* FOOTER */
+
+footer {
+    color: #666;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 380px) {
+    .photo {
+        height: 290px;
+    }
+
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="overlay"></div>
+
+<div class="container">
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="subtitle">
+            v hann
+        </div>
+
+        <!-- PHOTO -->
+
+        <div class="photo">
+            <img
+                src="https://files.catbox.moe/5ljlp3.jpg"
+                alt="Pemandangan malam"
+            >
+        </div>
+
+        <!-- SAD QUOTE -->
+
+        <div class="quote">
+
+            <h1>
+                " if one day u see me not looking at u at all, please belive i once loved u more thankyou could ever know. "
+            </h1>
+
+            <p>
+                 Mungkin cara dia bahagia dgn melihat ku menangis.
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- MUSIC PLAYER -->
+
+    <section class="music">
+
+        <div class="music-info">
+
+            <img
+                class="album"
+                src="https://files.catbox.moe/2muegw.jpg"
+                alt="Album"
+            >
+
+            <div class="song-info">
+
+                <h3 id="songName">
+                    Seluruh Nafas Ini
+                </h3>
+
+                <p id="songArtist">
+                    Last Child Feat Giselle
+                </p>
+
+            </div>
+
+            <button
+                class="play"
+                id="playBtn"
+                aria-label="Putar lagu"
+            >
+                ▶
+            </button>
+
+        </div>
+
+        <!-- PROGRESS BAR -->
+
+        <div class="progress-area">
+
+            <input
+                type="range"
+                id="progress"
+                value="0"
+                min="0"
+                max="100"
+            >
+
+            <div class="time">
+
+                <span id="currentTime">
+                    00:00
+                </span>
+
+                <span id="duration">
+                    00:00
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        
+    </footer>
+
+</div>
+
+<!-- AUDIO URL -->
+
+<audio
+    id="audio"
+    preload="metadata"
+    src="https://files.catbox.moe/f8ucui.mp3"
+></audio>
+
+<script>
+
+/* ELEMENTS */
+
+const audio = document.getElementById("audio");
+
+const playBtn = document.getElementById("playBtn");
+
+const progress = document.getElementById("progress");
+
+const currentTime = document.getElementById("currentTime");
+
+const duration = document.getElementById("duration");
+
+const songName = document.getElementById("songName");
+
+const songArtist = document.getElementById("songArtist");
+
+
+/* FORMAT TIME */
+
+function formatTime(seconds) {
+
+    if (!Number.isFinite(seconds)) {
+        return "00:00";
+    }
+
+    const min = Math.floor(seconds / 60);
+
+    const sec = Math.floor(seconds % 60);
+
+    return String(min).padStart(2, "0") + ":" +
+           String(sec).padStart(2, "0");
+
+}
+
+
+/* PLAY / PAUSE */
+
+playBtn.addEventListener("click", () => {
+
+    if (!audio.src || audio.src.includes("example.com")) {
+        alert("Masukkan URL MP3 terlebih dahulu!");
+        return;
+    }
+
+    if (audio.paused) {
+
+        audio.play().catch(() => {
+            alert("Lagu gagal diputar. Periksa URL MP3.");
+        });
+
+    } else {
+
+        audio.pause();
+
+    }
+
+});
+
+
+/* PLAY EVENT */
+
+audio.addEventListener("play", () => {
+
+    playBtn.textContent = "Ⅱ";
+
+});
+
+
+/* PAUSE EVENT */
+
+audio.addEventListener("pause", () => {
+
+    playBtn.textContent = "▶";
+
+});
+
+
+/* UPDATE PROGRESS */
+
+audio.addEventListener("timeupdate", () => {
+
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+
+        progress.value =
+            (audio.currentTime / audio.duration) * 100;
+
+    }
+
+    currentTime.textContent =
+        formatTime(audio.currentTime);
+
+});
+
+
+/* LOAD DURATION */
+
+audio.addEventListener("loadedmetadata", () => {
+
+    duration.textContent =
+        formatTime(audio.duration);
+
+});
+
+
+/* SEEK MUSIC */
+
+progress.addEventListener("input", () => {
+
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+
+        audio.currentTime =
+            (progress.value / 100) * audio.duration;
+
+    }
+
+});
+
+
+/* RESET WHEN ENDED */
+
+audio.addEventListener("ended", () => {
+
+    playBtn.textContent = "▶";
+
+    progress.value = 0;
+
+});
+
+
+/* AUDIO ERROR */
+
+audio.addEventListener("error", () => {
+
+    playBtn.textContent = "▶";
+
+});
+
+</script>
+
+</body>
+</html>
